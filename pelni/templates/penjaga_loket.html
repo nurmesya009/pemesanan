@@ -1,0 +1,32 @@
+<strong>Navigasi Peran:</strong> | 
+    <a href="{% url 'laman_pemesan' %}">Halaman Pemesan</a> | 
+    <a href="{% url 'laman_loket' %}">Halaman Penjaga Loket</a> | 
+    <a href="{% url 'laman_admin' %}">Halaman Admin Pelni</a>
+<body>
+    <h2>Laman Penjaga Loket (Manifest & Check-in)</h2>
+
+    {% if semua_tiket %}
+    <table border="1" cellspacing="0" cellpadding="4">
+        <thead>
+            <tr>
+                <th>Kode Booking</th>
+                <th>Nama Penumpang</th>
+                <th>NIK</th>
+                <th>Rute Perjalanan</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for detail in semua_tiket %}
+            <tr>
+                <td>{{ detail.pesanan.kode_booking }}</td>
+                <td>{{ detail.penumpang.nama_lengkap }}</td>
+                <td>{{ detail.penumpang.nik }}</td>
+                <td>{{ detail.pesanan.rute_jadwal }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>Belum ada manifest penumpang hari ini.</p>
+    {% endif %}
+</body>

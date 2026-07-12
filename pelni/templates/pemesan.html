@@ -1,0 +1,13 @@
+<strong>Navigasi Peran:</strong> | 
+    <a href="{% url 'laman_pemesan' %}">Halaman Pemesan</a> | 
+    <a href="{% url 'laman_loket' %}">Halaman Penjaga Loket</a> | 
+    <a href="{% url 'laman_admin' %}">Halaman Admin Pelni</a>
+<form method="POST">
+    {% csrf_token %}
+    <h5>1. Data Diri Penumpang</h5>
+    {{ penumpang_form.as_p }}
+    <hr>
+    <h5>2. Informasi Tiket</h5>
+    {{ pesanan_form.as_p }} <!-- Ini akan merender kode_booking dan dropdown rute_jadwal -->
+    <button type="submit" class="btn btn-primary w-100 fw-bold mt-3">Booking Tiket Sekarang</button>
+</form>

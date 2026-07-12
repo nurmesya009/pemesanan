@@ -17,6 +17,11 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 
+from . import views
+
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('pemesan/', views.laman_pemesan, name='laman_pemesan'),
+    path('loket/', views.laman_loket, name='laman_loket'),
+    path('admin-pelni/', views.laman_admin, name='laman_admin'),
 ]

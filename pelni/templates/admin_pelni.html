@@ -1,0 +1,28 @@
+<strong>Navigasi Peran:</strong> | 
+    <a href="{% url 'laman_pemesan' %}">Halaman Pemesan</a> | 
+    <a href="{% url 'laman_loket' %}">Halaman Penjaga Loket</a> | 
+    <a href="{% url 'laman_admin' %}">Halaman Admin Pelni</a>
+<body">
+        <h2>Halaman Kontrol Admin Pelni</h2>
+        
+        <!-- FORM 1: TAMBAH KAPAL -->
+        <form method="POST" class="mb-4">
+            {% csrf_token %}
+            <h4>1. Tambah Armada Kapal</h4>
+            {{ kapal_form.as_p }}
+            <button type="submit" name="submit_kapal" class="btn btn-primary">
+                Kapal Baru
+            </button>
+        </form>
+
+        <!-- FORM 2: TAMBAH RUTE JADWAL -->
+        <form method="POST">
+            {% csrf_token %}
+            <h4>2. Tambah Rute & Jadwal Kapal</h4>
+            {{ rute_form.as_p }}
+            <button type="submit" name="submit_rute" class="btn btn-primary">
+                Rute Baru
+            </button>
+        </form>
+    </div>
+</body>
